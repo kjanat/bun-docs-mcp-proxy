@@ -36,13 +36,12 @@ pub fn extract_content_texts(result: &serde_json::Value) -> Vec<&str> {
     result
         .get("content")
         .and_then(|c| c.as_array())
-        .map(|content| {
+        .map_or_default(|content| {
             content
                 .iter()
                 .filter_map(|item| item.get("text").and_then(|t| t.as_str()))
                 .collect()
         })
-        .unwrap_or_default()
 }
 
 /// Parses search result content to create a vector of `DocEntry` structs.
@@ -149,21 +148,21 @@ mod tests {
     fn test_extract_content_texts_empty() {
         let result = json!({});
         let texts = extract_content_texts(&result);
-        assert!(texts.is_empty());
+        assert_eq!(texts, Vec::<&str>::new());
     }
 
     #[test]
     fn test_extract_content_texts_null_content() {
         let result = json!({"content": null});
         let texts = extract_content_texts(&result);
-        assert!(texts.is_empty());
+        assert_eq!(texts, Vec::<&str>::new());
     }
 
     #[test]
     fn test_extract_content_texts_non_array_content() {
         let result = json!({"content": "not an array"});
         let texts = extract_content_texts(&result);
-        assert!(texts.is_empty());
+        assert_eq!(texts, Vec::<&str>::new());
     }
 
     #[test]
