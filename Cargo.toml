@@ -23,12 +23,12 @@ name = "bun-docs-mcp-proxy"
 path = "src/bin/bun-docs-mcp-proxy.rs"
 
 [dependencies]
-anyhow             = "1"
-bytes              = "1"
-eventsource-stream = "0.2"
-futures            = "0.3"
-libc               = "0.2"
-serde_json         = "1.0"  # Needed for integration tests (integration-tests feature)
+anyhow              = "1"
+bytes               = "1"
+eventsource-stream2 = "0.4"
+futures             = "0.3"
+libc                = "0.2"
+serde_json          = "1.0"  # Needed for integration tests (integration-tests feature)
 
 [dependencies.clap]
 version  = "4.6"

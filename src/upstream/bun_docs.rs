@@ -19,7 +19,7 @@ use std::time::Duration;
 
 use anyhow::{Context as _, Result};
 use bytes::{Bytes, BytesMut};
-use eventsource_stream::Eventsource as _;
+use eventsource_stream2::Eventsource as _;
 use futures::StreamExt as _;
 use reqwest::{Client, StatusCode, Url, header::HeaderMap};
 use serde_json::Value;
