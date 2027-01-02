@@ -19,7 +19,7 @@ use std::time::Duration;
 
 use anyhow::{Context as _, Result};
 use bytes::{Bytes, BytesMut};
-use eventsource_stream::Eventsource as _;
+use eventsource_stream2::Eventsource as _;
 use futures::StreamExt as _;
 use reqwest::{Client, StatusCode, Url, header::HeaderMap};
 use serde_json::Value;
@@ -904,7 +904,7 @@ mod tests {
         let long = "a".repeat(100_usize);
         let truncated = truncate_utf8(&long, 50_usize);
         assert!(truncated.len() <= 50_usize);
-        assert!(!truncated.is_empty());
+        assert_ne!(truncated, "");
         assert!(truncated.is_char_boundary(truncated.len()));
 
         // Test with Unicode characters
@@ -1151,11 +1151,11 @@ mod tests {
     #[test]
     fn empty_sse_data_handling() {
         let empty_data = "";
-        assert!(empty_data.is_empty());
+        assert_eq!(empty_data, "");
 
         // Empty data should be skipped in SSE parsing
         let non_empty = "data";
-        assert!(!non_empty.is_empty());
+        assert_ne!(non_empty, "");
     }
 
     #[test]
@@ -1195,7 +1195,7 @@ mod tests {
     fn sse_event_type_handling() {
         // Test SSE event type detection logic
         let event_type = "message";
-        assert!(!event_type.is_empty());
+        assert_ne!(event_type, "");
     }
 
     #[test]

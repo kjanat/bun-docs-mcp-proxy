@@ -464,7 +464,7 @@ mod tests {
 
         // Read and verify content
         let content = std::fs::read_to_string(output_path).unwrap();
-        assert!(!content.is_empty());
+        assert_ne!(content, "");
 
         // tempfile automatically cleans up on drop
     }

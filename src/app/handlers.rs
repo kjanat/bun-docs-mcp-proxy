@@ -404,9 +404,8 @@ mod tests {
         assert!(serialized["result"]["tools"].is_array());
 
         let tools = serialized["result"]["tools"].as_array().unwrap();
-        assert!(!tools.is_empty());
         // Verify structure (not hardcoded values — upstream controls content)
-        let tool = &tools[0];
+        let tool = tools.first().expect("expected a tool");
         assert!(tool["name"].is_string());
         assert!(tool["description"].is_string());
         assert!(tool["inputSchema"]["type"].is_string());
@@ -452,8 +451,8 @@ mod tests {
         assert!(serialized["result"].is_object());
         assert!(serialized["result"]["content"].is_array());
         let content = serialized["result"]["content"].as_array().unwrap();
-        assert!(!content.is_empty());
-        assert_eq!(content[0]["text"], "Mocked Bun.serve documentation");
+        let item = content.first().expect("expected a content item");
+        assert_eq!(item["text"], "Mocked Bun.serve documentation");
     }
 
     #[tokio::test]
